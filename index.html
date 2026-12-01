@@ -438,11 +438,11 @@
         }
         body.aguamenti-active #water-container { height: 100vh; }
         #water-container::before, #water-container::after { content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; background-image: var(--caustic, none);
-            -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0.15) 100%); mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0.15) 100%); }
-        #water-container::before { opacity: 0.24; background-size: 360px 360px; filter: blur(1.2px); animation: caustic-a 11s linear infinite; }
-        #water-container::after { opacity: 0.16; background-size: 250px 250px; filter: blur(1.6px); animation: caustic-b 14s linear infinite; }
-        @keyframes caustic-a { to { background-position: 360px 720px; } }
-        @keyframes caustic-b { to { background-position: -500px 250px; } }
+            -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.5) 38%, rgba(0, 0, 0, 0) 88%); mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.5) 38%, rgba(0, 0, 0, 0) 88%); }
+        #water-container::before { opacity: 0.2; background-size: 380px 380px; filter: blur(0.8px); animation: caustic-a 11s linear infinite; }
+        #water-container::after { opacity: 0.12; background-size: 270px 270px; filter: blur(1.4px); animation: caustic-b 14s linear infinite; }
+        @keyframes caustic-a { to { background-position: 380px 760px; } }
+        @keyframes caustic-b { to { background-position: -540px 270px; } }
         #water-container .rays {
             position: absolute; top: 0; bottom: 0; left: -20%; right: -20%; mix-blend-mode: screen; opacity: 0.8;
             background: repeating-linear-gradient(102deg, rgba(220, 245, 255, 0) 0 46px, rgba(220, 245, 255, 0.1) 70px, rgba(220, 245, 255, 0) 100px 170px);
@@ -928,7 +928,7 @@
 
         /* ---------- sprite textures (Kenney particle pack, CC0) ---------- */
         const TEX = {}; const tintCache = new Map();
-        ['smoke_01', 'smoke_02', 'smoke_04', 'smoke_07', 'flame_01', 'flame_03', 'flame_04', 'fire_01', 'magic_01', 'magic_02', 'magic_03', 'magic_05',
+        ['smoke_01', 'smoke_02', 'smoke_04', 'smoke_07', 'flame_01', 'flame_03', 'flame_04', 'magic_01', 'magic_02', 'magic_03', 'magic_05',
          'spark_01', 'spark_04', 'star_04', 'star_06', 'star_07', 'light_01', 'twirl_02', 'symbol_02']
             .forEach((n) => { const im = new Image(); im.onload = () => { TEX[n] = im; }; im.src = 'assets/fx/' + n + '.png'; });
         function tint(n, color) {
@@ -1367,7 +1367,7 @@
             if (b.style === 'stream' && b.spell === 'aguamenti') {
                 for (let k = 0; k < 3; k++) emit({ kind: 'spark', x: h.x, y: h.y, vx: rand(-1.5, 1.5), vy: rand(-1, 1.5), max: rand(20, 36), size: rand(1.2, 2.8), color: pick(pal), g: 0.18, drag: 0.97, trail: true });
             } else if (b.style === 'stream') {
-                puff(pick(['flame_01', 'flame_03', 'fire_01']), pick(pal), h.x, h.y, { size: rand(30, 56), shrink: true, max: 18, alpha: 0.8, vx: rand(-0.8, 0.8), vy: rand(-1.2, 0.4) });
+                puff(pick(['flame_01', 'flame_03', 'flame_04']), pick(pal), h.x, h.y, { size: rand(30, 56), shrink: true, max: 18, alpha: 0.8, vx: rand(-0.8, 0.8), vy: rand(-1.2, 0.4) });
                 emit({ kind: 'spark', x: h.x, y: h.y, vx: rand(-1.4, 1.4), vy: rand(-2, 0.5), max: rand(24, 40), size: rand(1, 2.2), color: pick(pal), g: -0.02, drag: 0.97 });
             } else if (b.style === 'mist') {
                 if (Math.random() < 0.6) puff('smoke_07', pal[1], h.x, h.y, { size: rand(40, 70), grow: 1, max: 40, alpha: 0.3, vx: rand(-0.4, 0.4), vy: rand(-0.6, 0) });
@@ -1573,7 +1573,7 @@
             const fx0 = () => clamp(fire.x + (Math.random() * 2 - 1) * half, -20, W + 20);
             for (let i = 0; i < n; i++) {
                 const x = fx0();
-                if (Math.random() < 0.42 && TEX.flame_01) emit({ kind: 'sprite', tex: pick(['flame_01', 'flame_03', 'flame_04', 'fire_01']), color: pick(fire.heat > 1.2 ? ['#ff4a10', '#ff2a0a', '#ff7a1a', '#ffb347'] : ['#ff9a2a', '#ff7a1a', '#ff5a10', '#ffc04a']),
+                if (Math.random() < 0.42 && TEX.flame_01) emit({ kind: 'sprite', tex: pick(['flame_01', 'flame_03', 'flame_04']), color: pick(fire.heat > 1.2 ? ['#ff4a10', '#ff2a0a', '#ff7a1a', '#ffb347'] : ['#ff9a2a', '#ff7a1a', '#ff5a10', '#ffc04a']),
                     x, y: H + 30, vx: rand(-0.6, 0.6), vy: -rand(2.4, 5) * fire.heat, max: rand(45, 85), size: rand(70, 140) * big, alpha: 0.55, rot: rand(-0.3, 0.3), vr: rand(-0.01, 0.01), shrink: true, g: -0.02, drag: 0.992, wob: rand(0, 6) });
                 else emit({ kind: 'spark', x, y: H + 10, vx: rand(-0.8, 0.8), vy: -rand(2.5, 6) * fire.heat, max: rand(50, 110), size: rand(1, 2.6), color: pick(['#ffd27a', '#ffb347', '#ff7a1a']), g: -0.015, drag: 0.99, wob: rand(0, 6), trail: Math.random() < 0.4 });
             }
@@ -1612,7 +1612,7 @@
             if (reduceMotion) return;
             for (let k = 0; k < 22; k++) {
                 const i = (Math.random() * len) | 0, [x, y] = serp.trail[i], r = size * 0.07 * (1 - (i / 240) * 0.82);
-                puff(pick(['flame_01', 'flame_03', 'flame_04', 'fire_01']), pick(['#ff3a0a', '#ff6a14', '#ff9a2a', '#ffc04a']), x + rand(-0.5, 0.5) * r, y + rand(-0.5, 0.5) * r, { vy: -1.6 - Math.random() * 1.2, vx: rand(-0.4, 0.4), size: r * (1.4 + Math.random()), shrink: true, max: 22, alpha: 0.7 });
+                puff(pick(['flame_01', 'flame_03', 'flame_04']), pick(['#ff3a0a', '#ff6a14', '#ff9a2a', '#ffc04a']), x + rand(-0.5, 0.5) * r, y + rand(-0.5, 0.5) * r, { vy: -1.6 - Math.random() * 1.2, vx: rand(-0.4, 0.4), size: r * (1.4 + Math.random()), shrink: true, max: 22, alpha: 0.7 });
             }
             if (Math.sin(t * 0.11) > 0.55) for (let k = 0; k < 4; k++) puff(pick(['flame_01', 'flame_04']), pick(['#ffb040', '#ff7a1a']), hx + Math.cos(ang) * hr, hy + Math.sin(ang) * hr, { vx: Math.cos(ang) * 6 + rand(-1.2, 1.2), vy: Math.sin(ang) * 6 + rand(-1.2, 1.2), size: hr * 1.1, shrink: true, max: 20, alpha: 0.8 });
         }
@@ -1624,17 +1624,20 @@
         let causticReady = false;
         function ensureCaustics() {
             if (causticReady) return; causticReady = true;
-            const S = 256, N = 14, pts = [];
+            const S = 256, N = 16, pts = [], k = TAU / S, p1 = rand(0, TAU), p2 = rand(0, TAU), p3 = rand(0, TAU);
             for (let i = 0; i < N; i++) pts.push([Math.random() * S, Math.random() * S]);
             const c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'), img = x.createImageData(S, S), d = img.data;
             for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
+                // a tileable domain warp bends the cell walls into wobbly light lines
+                const wi = i + 9 * Math.sin(j * k * 2 + p1) + 4 * Math.sin((i + j) * k * 3 + p3);
+                const wj = j + 9 * Math.sin(i * k * 2 + p2) + 4 * Math.sin((i - j) * k * 3 + p3);
                 let f1 = 1e9, f2 = 1e9;
                 for (const [px, py] of pts) {
-                    let dx = Math.abs(i - px), dy = Math.abs(j - py); if (dx > S / 2) dx = S - dx; if (dy > S / 2) dy = S - dy;
+                    let dx = Math.abs(wi - px) % S, dy = Math.abs(wj - py) % S; if (dx > S / 2) dx = S - dx; if (dy > S / 2) dy = S - dy;
                     const dd = dx * dx + dy * dy; if (dd < f1) { f2 = f1; f1 = dd; } else if (dd < f2) f2 = dd;
                 }
-                const e = Math.sqrt(f2) - Math.sqrt(f1), a = Math.pow(Math.max(0, 1 - e / 11), 2), k = (j * S + i) * 4;
-                d[k] = 235; d[k + 1] = 250; d[k + 2] = 255; d[k + 3] = a * 255;
+                const e = Math.sqrt(f2) - Math.sqrt(f1), a = Math.min(1, Math.exp(-e / 2.4) * 0.8 + Math.exp(-e / 9) * 0.22), q = (j * S + i) * 4;
+                d[q] = 235; d[q + 1] = 250; d[q + 2] = 255; d[q + 3] = a * 255;
             }
             x.putImageData(img, 0, 0);
             waterEl.style.setProperty('--caustic', `url(${c.toDataURL('image/png')})`);
@@ -1937,7 +1940,7 @@
         function explode(x, y) {
             glow(x, y, 300, '#ffffff', { max: 12, alpha: 1 }); glow(x, y, 460, '#ff9a3a', { max: 30, alpha: 0.8 });
             ring(x, y, 20, Math.max(W, H) * 0.65, '#ffd28a', { lw: 6, max: 38 }); ring(x, y, 10, Math.max(W, H) * 0.4, '#ffffff', { lw: 3, max: 22 });
-            for (let i = 0; i < (reduceMotion ? 8 : 26); i++) { const a = Math.random() * TAU, sp = rand(1, 7.5); puff(pick(['flame_01', 'flame_03', 'flame_04', 'fire_01']), pick(['#ffe08a', '#ffb347', '#ff7a1a', '#ff4a1f']), x, y, { vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, size: rand(100, 190), shrink: true, max: rand(26, 48), alpha: 0.85, drag: 0.93 }); }
+            for (let i = 0; i < (reduceMotion ? 8 : 26); i++) { const a = Math.random() * TAU, sp = rand(1, 7.5); puff(pick(['flame_01', 'flame_03', 'flame_04']), pick(['#ffe08a', '#ffb347', '#ff7a1a', '#ff4a1f']), x, y, { vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, size: rand(100, 190), shrink: true, max: rand(26, 48), alpha: 0.85, drag: 0.93 }); }
             burst(x, y, palettes.fire, 130, { min: 4, max: 16, g: 0.13, life0: 25, life1: 55, size: 3.2 });
             for (let i = 0; i < 14; i++) { const a = (i / 14) * TAU + rand(-0.2, 0.2), sp = rand(2.4, 4); smoke(pick(['smoke_01', 'smoke_04', 'smoke_07']), 'rgb(44, 34, 30)', x, y, { vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.5, size: rand(160, 240), grow: 1.4, max: 150, alpha: 0.5, drag: 0.965 }); }
             for (let i = 0; i < (reduceMotion ? 5 : 16); i++) { const a = Math.random() * TAU, sp = rand(3, 10), s = rand(6, 16); addDebris({ kind: 'shard', x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3, s, pts: shardPts(s), g: 0.32, vr: rand(-0.3, 0.3), max: 120 }); }
@@ -2295,7 +2298,7 @@
             }
             if (snk.burn && from < N) {
                 const [bx, by] = pts[from]; glow(bx, by, unit * 4.5, '#ff7a1a', { max: 6, alpha: 0.9 });
-                if (!reduceMotion) for (let k = 0; k < 4; k++) puff(pick(['flame_01', 'flame_03', 'fire_01']), pick(['#ff7a1a', '#ff4a10', '#ffc04a']), bx + rand(-unit * 1.5, unit * 1.5), by + rand(-unit, unit), { vy: -1.8, size: unit * rand(3, 5), shrink: true, max: 26, alpha: 0.85 });
+                if (!reduceMotion) for (let k = 0; k < 4; k++) puff(pick(['flame_01', 'flame_03', 'flame_04']), pick(['#ff7a1a', '#ff4a10', '#ffc04a']), bx + rand(-unit * 1.5, unit * 1.5), by + rand(-unit, unit), { vy: -1.8, size: unit * rand(3, 5), shrink: true, max: 26, alpha: 0.85 });
                 for (let k = 0; k < 3; k++) emit({ kind: 'spark', x: bx + rand(-unit * 2, unit * 2), y: by, vx: rand(-0.5, 0.5), vy: -rand(0.5, 1.6), max: rand(40, 70), size: rand(0.8, 2), color: pick(['#c8c2b8', '#8f8a82', '#ffb347']), g: -0.005, drag: 0.98, wob: rand(0, 6) });
             }
             if (from >= N - 1) return;
