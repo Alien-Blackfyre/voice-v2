@@ -439,8 +439,8 @@
         body.aguamenti-active #water-container { height: 100vh; }
         #water-container::before, #water-container::after { content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; background-image: var(--caustic, none);
             -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.5) 38%, rgba(0, 0, 0, 0) 88%); mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.5) 38%, rgba(0, 0, 0, 0) 88%); }
-        #water-container::before { opacity: 0.2; background-size: 380px 380px; filter: blur(0.8px); animation: caustic-a 11s linear infinite; }
-        #water-container::after { opacity: 0.12; background-size: 270px 270px; filter: blur(1.4px); animation: caustic-b 14s linear infinite; }
+        #water-container::before { opacity: 0.13; background-size: 380px 380px; filter: blur(1px); animation: caustic-a 11s linear infinite; }
+        #water-container::after { opacity: 0.08; background-size: 270px 270px; filter: blur(1.6px); animation: caustic-b 14s linear infinite; }
         @keyframes caustic-a { to { background-position: 380px 760px; } }
         @keyframes caustic-b { to { background-position: -540px 270px; } }
         #water-container .rays {
