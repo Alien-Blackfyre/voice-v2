@@ -11,3 +11,5 @@ Animated emoji artwork in `assets/noto/` is from [Noto Emoji Animation](https://
 Particle textures in `assets/fx/` and sound effects in `assets/sfx/` are from [Kenney](https://kenney.nl) (Particle Pack, RPG Audio, Sci-fi Sounds, Impact Sounds), released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Sounds were converted to MP3.
 
 The castle photo in `assets/bg/` is from [Pixabay](https://pixabay.com/photos/moon-castle-full-moon-mystical-2245743/), used under the Pixabay Content License.
+
+The handwritten spell names use pen strokes from **EMS Allure** by Sheldon B. Michaels, a single-line version of [Allura](https://github.com/googlefonts/allura) (Copyright 2010 The Allura Project Authors), under the [SIL Open Font License 1.1](https://openfontlicense.org). The stroke data comes from [Tegaki](https://github.com/gkurt/tegaki) by Gokhan Kurt (MIT). Only the letters the spells need are included, in `index.html`.
